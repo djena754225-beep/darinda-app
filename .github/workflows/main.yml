@@ -1,0 +1,26 @@
+name: Build Darinda APK
+​on:
+​push:
+branches: [ main ]
+workflow_dispatch:
+​jobs:
+build:
+runs-on: ubuntu-latest
+steps:
+- uses: actions/checkout@v3
+- name: Install dependencies
+run: |
+sudo apt-get update
+sudo apt-get install -y python3-pip git zip unzip openjdk-17-jdk autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev cmake libffi-dev libssl-dev
+- name: Install Buildozer
+run: |
+pip install --upgrade pip
+pip install --upgrade buildozer
+- name: Build APK
+run: |
+buildozer android debug
+- name: Upload APK
+uses: actions/upload-artifact@v3
+with:
+name: Darinda-APK
+path: bin/*.apk
